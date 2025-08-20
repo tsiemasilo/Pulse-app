@@ -9,6 +9,9 @@ import Dashboard from "@/pages/Dashboard";
 import UserAccessManagement from "@/pages/UserAccessManagement";
 import AttendanceManagement from "@/pages/AttendanceManagement";
 import AssetManagement from "@/pages/AssetManagement";
+import SoftwareLicenseManagement from "@/pages/SoftwareLicenseManagement";
+import HeadCountManagement from "@/pages/HeadCountManagement";
+import WorkgroupManagement from "@/pages/WorkgroupManagement";
 import Layout from "@/components/Layout";
 import NotFound from "@/pages/not-found";
 
@@ -38,6 +41,9 @@ function Router() {
               <Route path="/user-access" component={UserAccessManagement} />
               <Route path="/attendance" component={AttendanceManagement} />
               <Route path="/assets" component={AssetManagement} />
+              <Route path="/software-licenses" component={SoftwareLicenseManagement} />
+              <Route path="/headcount" component={HeadCountManagement} />
+              <Route path="/workgroups" component={WorkgroupManagement} />
               <Route component={NotFound} />
             </Switch>
           </Layout>

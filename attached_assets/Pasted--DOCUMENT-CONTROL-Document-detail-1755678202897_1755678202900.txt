@@ -1,0 +1,600 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+DOCUMENT CONTROL
+Document details
+Document:	Business Requirements Document 
+Document Name:	Pulse Application: Agent Attendance Management and Laptop Control Module
+Document Number:	
+Document Status:	Draft
+File Location:	
+Author(s):	Michael Patrick
+
+Revision information
+Revision Number	Revision Date	Change Reference
+1.0	26/05/2025	Initial Document
+2.0		
+3.0		
+
+Document approval
+Name	Designation	Signature	Date	Approval (Y/N)
+Yvette Mulder 	Solutions Dev Manager		 	
+Collet Ngobeni	 COO (CC Operations)			
+Lettie Brownlie 	Project Manager 			
+Michael Patrick	Technical Business System Analyst.			
+Jaco smith 	Tech Lead. 			
+Buhle Mudau	CC Manager 			
+Modiri Motlhasedi
+	CC Ops Manager			
+Kenny Masoga	WFM Manager 			
+Lesego Williams 	WFM stream Lead. 			
+
+
+Contents
+1.	Introduction.	4
+1.1	Purpose.	4
+1.2	Scope of the Project.	4
+2.	Executive Summary	4
+2.1	Key Stakeholders.	4
+3	Business Context and Justification.	5
+4.	Scope Definition.	5
+4.1	In-Scope Component.	5
+4.2   Out of Scope.	5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1.Executive Summary 
+ The Contact Centre Pulse Application represents a strategic initiative to modernize and automate the workforce and contact centre operational management capabilities through integrated attendance tracking and resource allocation functionalities. The system will eliminate manual processes, reduce operational overhead, and provide real-time visibility into agent availability and resource utilization patterns and assist in governing the movement of all resources i.e. people and ICT related. The solution is designed to accommodate hybrid work models while ensuring comprehensive accountability and operational efficiency.
+2.Introduction.
+2.1Purpose.
+This document defines the technical and functional specifications for the Contact Centre Agent Attendance Management and Laptop Control module of the Pulse Application. The Pulse Application will evolve to include software access and license management and control on an operation procedure level as required per resource status. The solution will address the critical operational requirements for monitoring both on-site and remote agent attendance while maintaining real-time visibility of daily laptop distribution and utilization.
+The aim is to develop this software application to enhance the contact centre software product suite to automate and improve resource related activities and software integration of applications that are at minimum required within a BPO environment i.e. HCM, CRM, Ticketing (Case Management), Campaign Management enabled environment. The Pulse application should be modular and be able to operate in a plug and play environment as per the business unique environments with standardised data schemas to facilitate data flows.
+2.2Scope of the Project.
+This specification encompasses the system requirements, architectural considerations, functional workflows, and technical implementation guidelines necessary for the development, deployment, and maintenance of the Contact Centre Attendance Management and Laptop Control module of the Pulse Application. The document serves as the authoritative reference for all stakeholders involved in the project lifecycle.
+2.3Key Stakeholders.
+Position.	Division.	Type of Stakeholder.	Responsibilities / Interest.
+Executive Management.	Management.	Internal Stakeholder.	Responsible for providing input requirements.
+Solutions Development Manager.	APS.	Internal Stakeholder	Responsible for providing input requirements.
+Alteram Technical Lead.	APS.	Internal Stakeholder	Responsible for providing input requirements.
+WFM Manager.	OPS.	Internal Stakeholder	Responsible for providing input requirements. 
+Contact Centre Managers.	OPS.	Internal Stakeholder	Responsible for providing input requirements.
+Contact Centre Team Leaders.	OPS.	Internal Stakeholder	Responsible for providing input requirements.
+The stakeholders of the project are illustrated in the table below:
+Table 1: Stakeholder information.
+
+3.Business Context and Justification. 
+3.1Current State Challenges.
+Fragmented attendance tracking systems leading to data inconsistencies.
+Manual resource allocation processes resulting in equipment misplacement and accountability gaps.
+Inefficient handover processes for daily equipment assignment and return.
+Lack of integrated reporting capabilities for operational decision-making.
+Lack of standardised operational process application and execution 
+
+3.2   Expected Business Benefits.
+Reduction in administrative functions and activities through process automation.
+Improved resource utilization tracking accuracy.
+Enhanced operational visibility and reporting capabilities.
+Streamlined compliance with attendance and asset management policies.
+4.   Scope Definition.
+4.1    In-Scope 
+Log In Screen: The login function will secure access control for all the system users with the following features.
+Single sign-on (SSO) integration with existing enterprise authentication system.
+ Role-based access control with different permission levels.
+ Password recovery and account lockout protection.
+Multi-factor authentication support.
+Attendance Management.
+
+User Access Management (As Per Form Layout): This will serve as a centralised management of user access rights and permissions through structured request workflows with full audit trail approval processes. This will following the below features;
+
+Request/Action Types and Business Processes:
+New Access.
+Purpose: Grant system access to new employees or contractors. 
+Business Process: New hire onboarding, contractor engagement, role transfers.
+Required Approvals: Direct manager approval, IT security clearance, HR verification.
+Timeline: 24-48 hours for standard access, 5-7 days for elevated permissions.
+
+
+
+
+
+
+
+
+
+Termination 
+Purpose: Immediately revoke all system access for departing employees.
+Business Process: Employee resignation, termination, contract completion.
+Security Requirements: Immediate access revocation, equipment return verification. 
+Timeline: Immediate upon HR notification, complete within 2 hours.
+
+ROLE CHANGE 
+Purpose: Modify existing user permissions based on job role changes.
+Business Process: Promotions, lateral moves, temporary assignments.
+Change Management: Remove old permissions before adding new ones.
+Timeline: 24 hours with manager approval.
+
+ADD WORKGROUP (TEMPORARY/PERMANENT BASIS) 
+Purpose: Assign users to functional workgroups for project work or operational needs.
+Temporary Rules: Auto-expiration dates, regular review cycles (30/60/90 days).
+Permanent Rules: Annual access reviews, manager confirmation required.
+Business Justification: Required for all workgroup assignments.
+
+REMOVE WORKGROUP 
+Purpose: Remove users from workgroups when projects end or roles change.
+Automatic Triggers: Project completion, role changes, manager requests.
+Clean-up Process: Remove associated permissions and shared resource access.
+
+
+
+
+Form Section Framework:
+Section 1 - Requester Information (All Options):
+Requester name, employee ID, department.
+Manager approval and digital signature.
+Business justification and urgency level.
+Cost center for access charges.
+
+Section 2 - Employee/User/Agent Information (All Options):
+Employee details: name, ID, department, location.
+Current role and reporting structure.
+Security clearance level.
+Employment type (permanent, contractor, temporary).
+
+Section 3 Systems and Role Information (Options 1 & 3):
+System access requirements by application.
+Role templates and permission sets.
+Security group memberships.
+Special access requirements and justifications.
+
+Section 4 - Workgroup Information (Options 4 & 5):
+Workgroup name and functional purpose.
+Assignment duration (temporary with end date or permanent).
+Resource access requirements.
+Project or operational justification.
+
+Section 5 - Termination Information (Option 2):
+Last working day and effective termination date.
+Equipment return checklist.
+Data backup and transfer requirements.
+Exit interview completion status.
+
+Section 6 - Approval Workflow (All Options):
+Primary approver (direct manager).
+Secondary approver (department head for elevated access).
+IT security approval for sensitive systems.
+HR sign-off for compliance verification.
+
+Section 7 - Implementation and Tracking (All Options):
+Planned implementation date and time.
+System administrator assignments.
+Verification and testing requirements.
+User notification and training needs.
+
+Database Structure and Relationships:
+Core Tables Required:
+Employee Table: Master employee record with personal and employment details.
+Title Table: Job titles with associated permission templates and security levels.
+Status Table: Employment status codes (active, terminated, on-leave, contractor).
+
+Hierarchical Relationship Model:
+
+
+
+
+
+Additional Supporting Tables:
+Workgroup Table: Functional team definitions and access rules
+Permission Template Table: Pre-defined access packages by role.
+Approval Matrix Table: Required approvers by access type and security level.
+Audit Log Table: Complete history of all access changes.
+
+
+
+
+
+Dropdown Configuration Requirements:
+Standard Dropdowns:
+Department list (synchronized with HR system).
+Job title catalogue (linked to permission templates).
+Location codes (office, remote, hybrid options).
+Security clearance levels (public, internal, confidential, restricted).
+System catalogue (all applications requiring access management).
+Workgroup directory (active functional teams).
+
+Dynamic Dropdowns:
+Manager list (filtered by department and active status).
+Available permission sets (filtered by selected role).
+Approval workflow (based on access type and security level).
+
+Rules Engine and Business Logic:
+Access Rules:
+No user can approve their own access changes.
+Elevated permissions require two-level approval.
+Temporary access automatically expires without extension.
+Terminated users cannot be assigned new access.
+
+Notification Framework:
+Email Triggers: Request submission, approval required, access granted/denied, expiration warnings.
+Escalation Rules: Auto-escalate after 48 hours without approval.
+Reporting: Weekly access reports to managers, monthly compliance reports to security team.
+Audit Alerts: Immediate notification for high-risk access changes.
+
+Compliance and Security Requirements:
+Segregation of Duties: No single person can complete entire access workflow.
+Audit Trail: Complete logging of all access decisions and changes.
+Regular Reviews: Quarterly access certification by managers.
+Exception Handling: Special approval process for emergency access needs
+Data Privacy: Personal information handling per GDPR requirements.
+
+
+
+
+
+
+
+Asset Management: This function will complete tracking and control of equipment and resources with following features:
+Asset registration and cataloguing with unique identifiers.
+Condition monitoring and maintenance scheduling.
+Purchase order tracking and procurement workflows.
+ Disposal and retirement processes.
+Financial tracking including depreciation and cost centres.
+Barcode/QR code scanning for quick asset identification.
+
+Software License Management: This will ensure compliance and optimize software licensing costs. The features are.
+License inventory tracking with usage monitoring.
+ Compliance reporting and audit trails.
+Renewal notifications and contract management.
+Cost allocation across departments and projects.
+ Integration with software deployment tools.
+Vendor management and license agreement storage.
+
+Head Count Management: To enable monitoring and planning of workforce capacity across all contact centre environments. The features are as follows:
+Real-time headcount tracking by department and location.
+Organizational chart management with reporting structures.
+Capacity planning and forecasting tools.
+New hire onboarding workflows.
+Termination processing and exit procedures.
+Budget planning integration for workforce costs.
+
+
+Agent Attendance Management: Tracking for on-site and remote agents with the following features:
+
+On-site Agent Features: 
+Desk assignment and hot-desking management
+Physical presence verification through card readers or biometric systems
+Break rotation scheduling to maintain service levels
+Real-time location tracking within the facility
+Remote Agent Features: 
+Virtual presence monitoring through system activity
+VPN connection status tracking
+Home office equipment verification
+Productivity metrics and performance monitoring
+Communication tools integration (Teams, Slack, etc.)
+
+
+Asset movement control System: Lifecycle management of assigned laptops and equipment. (it includes daily operational procedures for assets as assigned only). 
+
+Daily Operations: 
+Equipment check-out and check-in procedures
+Condition assessment at each transfer point
+Location tracking and movement history
+Maintenance request processing
+Security compliance verification
+Lifecycle Management: 
+Initial deployment and configuration
+Regular maintenance and updates
+Repairs and replacement coordination
+End-of-life processing and data wiping
+Return procedures for departing employees
+
+Workgroup Management: Organization and categorization of resources and assets of the agents by functional teams.
+
+Team Organization: 
+Functional team creation and membership management.
+Skill-based grouping for specialized services.
+Resource allocation per team requirements.
+Performance tracking at team level.
+Resource Assignment: 
+Equipment distribution based on team needs.
+Software licensing allocation per functional group.
+Workspace assignment for hybrid teams.
+Training resource management.
+
+Reporting and Analytics: Real-time dashboards and historical reporting capabilities, including movement reporting as per the relevant procedures implemented with the following features:
+
+Real-time Dashboards: 
+Live attendance status across all locations.
+Equipment utilization and availability.
+Team performance metrics.
+System health and connectivity status.
+Historical Reporting: 
+Attendance patterns and trends over time.
+Asset movement history and audit trails.
+Cost analysis and budget tracking.
+Compliance reports for internal and external audits
+Movement Reporting: 
+Detailed tracking of all asset movements.
+Chain of custody documentation.
+Exception reporting for unusual activities.
+Automated alerts for policy violations.
+
+Integration Framework: APIs for existing HCM, CRM and ICT service management systems with the following processes: 
+
+HCM Integration: 
+Employee data synchronization
+Organizational structure updates.
+Performance management data exchange.
+Payroll system connectivity for time tracking.
+CRM Integration: 
+Customer interaction history.
+Agent performance metrics.
+Service level agreement tracking.
+Customer satisfaction correlation.
+ICT Service Management Integration: 
+Incident management for equipment issues.
+Change management for system updates.
+Service request processing.
+Knowledge base integration for troubleshooting.
+
+
+4.2   Out of Scope. 
+Payroll system integration and salary calculations.
+Performance management and KPI tracking beyond attendance.
+Hardware procurement and vendor management.
+Network infrastructure and connectivity management.
+Third-party communication platform integrations (unless specifically required).
+Asset life cycle management as it forms part of the HCM and systems scope.
+
+5.System Objectives. 
+5.1 Primary Objectives. 
+Operational Efficiency: To achieve automation of attendance and resources i.e. people and ICT allocation processes. 
+Data Accuracy: Maintain accuracy in attendance records and resource tracking.
+Real-time Visibility: Provide instant access to agent status, resource allocation and systems access information as per scoping.
+Compliance Assurance: Ensure adherence to organizational policies and audit requirements, including real-time and historical reporting.
+
+5.2 Secondary Objectives.
+Scalability: Application to support up to 2,000 concurrent agents across multiple sites.
+Integration Capability: Seamless connectivity with relevant existing enterprise systems in scope of this application.
+Reporting Excellence: Comprehensive analytics supporting strategic decision-making.
+Security Compliance: Adherence to industry-standard security frameworks.
+Cost Optimization: Reduction in operational costs through process improvements.
+
+6Functional Requirements.
+6.1Agent Attendance Management.
+6.1.1Attendance Registration.
+The system shall provide multiple methods for agents to register their attendance status. The below are the listed methods:
+Provided as a list of resource within a team and the respective management/team leader with default status next to each. Confirmation and reverification/selection required and mandatory.  
+Database Structure and Employee Information Management.
+Employee Information Table: Complete repository containing Name, Employee ID, Title, Department, Contact Information, Hire Date, Employment Status (Active, Inactive, Terminated), and Security Clearance Level.
+Hierarchical Relationship Mapping: Relational database structure defining Manager-Team Leader-Agent relationships with clear reporting lines and escalation paths. 
+ Manager Information Repository: Comprehensive manager profiles including Name, Title, Department, Contact Information, Authorization Level, and Span of Control. 
+Team Leader Information System: Detailed team leader profiles with Name, Title, Team Assignment, Manager Relationship, Agent Count, and Supervisory Permissions. 
+Agent Assignment Matrix: Dynamic listing of agents per team leader with real-time updates and change tracking.
+
+
+Attendance Registration Interfaces:
+Clock-in/Clock-out Functionality: Support for timestamp-based attendance recording with geolocation validation for remote workers. The information will be obtained from the Biometrics application and the HCM application and displayed as base for the daily. attendance to be verified by management. The status can be confirmed or changed as required.
+Status Options: Available, Unavailable, Break, Lunch, Training, Meeting, End of Shift including leave type for date Additional selections to be provided i.e. absent, sick etc for selection per resource.
+Multi-location Support: Differentiation between on-site, remote, and hybrid work locations.
+Web Portal: Browser-based interface accessible from any device
+Status Dropdown Interface: Intelligent dropdown menus with role-based restrictions and conditional logic.
+ Comment System: Mandatory and optional comment fields for status explanations with character limits and validation rules.
+ New Team/Workgroup Assignment: Integrated dropdown for team transfers with automatic routing to User Management system.
+
+Data Management Operations:
+Capture Functionality: 
+Real-time attendance data entry with validation rules.
+Bulk import capabilities for mass updates.
+Integration with biometric systems and access control.
+Mobile-first data capture with offline synchronization.
+Edit Capabilities: 
+Supervisor-level editing with approval workflows.
+Historical record modifications with audit trails.
+Bulk editing for team-level changes.
+Exception handling for retroactive updates.
+View Permissions: 
+Role-based viewing with hierarchical access controls.
+Real-time dashboard displays for managers and team leaders.
+Agent self-service portal for personal attendance history.
+Executive summary views for senior management.
+Reporting Framework: 
+Standard attendance reports (daily, weekly, monthly)
+Exception reports for absences and tardiness.
+Trend analysis and predictive reporting.
+Custom report builder with export capabilities.
+
+6.1.2    Business Rules and Validation:
+Attendance Validation Rules: 
+Minimum shift duration requirements.
+Maximum consecutive hours validation.
+Break time compliance monitoring.
+Overtime approval workflows.
+Status Change Rules: 
+Supervisor approval required for certain status changes.
+Automatic status updates based on time thresholds.
+Conflict resolution for overlapping statuses.
+Holiday and weekend handling protocols.
+Team Transfer Rules: 
+Manager approval required for permanent transfers.
+Automatic notifications to HR for documentation.
+Security clearance validation for sensitive team moves.
+Resource allocation updates triggered by team changes.
+6.1.3 Notification and Alert System:
+Manager Notifications: 
+Real-time alerts for agent absences and tardiness.
+Daily attendance summary reports.
+Exception notifications requiring immediate attention.
+Weekly team performance summaries.
+HR Notifications: 
+Extended absence alerts triggering HR intervention.
+Pattern recognition for attendance issues.
+Compliance notifications for labour law requirements.
+Team transfer notifications for record updates.
+System Notifications: 
+Agent reminders for clock-in/clock-out.
+Status change confirmations.
+Equipment returns reminders based on attendance status.
+Training session attendance requirements.
+
+6.1.4 Integration with Team Management:
+User Management Integration: Seamless routing to User Management system for team changes with single sign-on.
+Workflow Automation: Automated processes for team transfers including access rights updates and resource reallocation.
+Change Management: Complete audit trail of all team and status changes with approval workflows.
+Real-time Synchronization: Immediate updates across all related systems when attendance or team changes occur.
+
+6.1.5Attendance Validation and Approval.
+The system shall implement approval workflows for attendance exceptions and modifications. The below are the lists of approval methods:
+Supervisor Approval: Automated routing of attendance discrepancies to designated supervisors. 
+Exception Handling: Management of late arrivals, early departures, and unscheduled absences.
+Bulk Approval: Capability for team leads to approve multiple attendance records from different .teams simultaneously.
+Audit Trail: Complete history of all attendance modifications with user identification and timestamps.
+Notification System: Real-time alerts for attendance anomalies and approval requirements.
+
+6.1.6Workgroup Management.
+Organizational Structure.
+The system shall support hierarchical workgroup structures with role-based permissions. The below processes highlight the structured as follows:
+Multi-level Hierarchy: Support for departments, teams, and sub-teams with unlimited nesting.
+Role-based Access: Granular permissions based on organizational roles and responsibilities.
+Agent Assignment: Flexible assignment of agents to multiple workgroups as required.
+Supervisor Designation: Clear identification of supervisory relationships and approval authorities.
+Cross-functional Teams: Support for matrix organizational structures and temporary project teams.
+
+
+
+
+
+
+7Technical Requirements 
+7.1System Architecture 
+7.1.6Application Architecture 
+Below are the architecture requirements:
+Microservices Design: Containerized services for scalability and maintainability.
+API-First Approach: APIs with comprehensive documentation and versioning. 
+Database Architecture: Relational database with optimized indexing for performance. 
+Message Queue: Asynchronous processing for high-volume operations.
+
+7.2Integration Requirements
+7.2.6External System Interfaces
+Below are the system interfaces:
+Active Directory: Single sign-on and user authentication. 
+HR Information System: Employee data synchronization. 
+IT Service Management: Asset management integration. HCMIS sync. 
+Email System: Notification and alert distribution. Between the various systems and scenarios within the procedures to be described in detail. Could be to corporate functional groups, CC ops group, management etc 
+Reporting Platform: Business intelligence and analytics integration.
+
+8Workflow Process. 
+To do
+
+
+9User Interface Requirements
+9.1 Web Application Interface
+9.1.6Dashboard Requirements.
+Below are the interface requirements:
+Executive Dashboard: High-level KPIs and real-time status indicators.
+Supervisor Dashboard: Team-specific metrics and exception management.
+Agent Dashboard: Personal attendance history and resource assignments.
+Administrator Dashboard: System health, user management, and configuration.
+
+10 Security and Compliance.
+10.1Security Framework.
+10.1.1 Authentication and Authorization. 
+Below are the system security and compliance information:
+Multi-factor Authentication: Mandatory for administrative access.
+Role-based Access Control: Granular permissions based on job functions.
+Session Management: Secure session handling with automatic timeout.
+Password Policies: Enforced complexity requirements and regular rotation.
+
+10.2Compliance Management.
+10.2.1 Internal Policy. 
+         Below are the compliance steps:
+Asset Management: Alignment with organizational asset tracking policies. Not sure if book in and out activities reflect in policies? Additional Ops procedures?. 
+Time and Attendance: Compliance with labour law and organizational policies.
+Security Protocols: Adherence to information security frameworks.
+Change Management: Controlled deployment and configuration management.and release management and roll out planning
+
+11Risk Assessment and Mitigation.
+11.1Technical Risks.
+11.1.1 Integration Complexity.
+Risk: Challenges integrating with legacy systems.
+Impact: High.
+Probability: Medium.
+Mitigation: Early integration testing, API documentation review, and fall back procedures.
+11.2 Business Risks
+11.2.6User Adoption
+Risk: Low user adoption affecting ROI realization.
+Impact: Medium
+Probability: Medium.
+Mitigation: Comprehensive training programs, change management initiatives, and user feedback incorporation.
+
+11.2.7 Compliance Violations.
+Risk: Non-compliance with regulatory requirements
+Impact: High.
+Probability: Low.
+Mitigation: Regular compliance reviews, legal consultation, and audit trail implementation.
+
+12Success Criteria and Metrics
+12.1Technical Success Metrics
+System Availability: 99.5% uptime during business hours.
+Response Time: 95% of requests processed within defined thresholds.
+Data Accuracy: 99.8% accuracy in attendance and resource tracking.
+Security Compliance: Zero critical security vulnerabilities.
+Integration Success: 100% of required integrations functioning correctly.
+
+12.2Business Success Metrics
+Process Efficiency: 40% reduction in manual attendance processing time.
+Resource Utilization: 95% accurate tracking of equipment assignments.
+Cost Reduction: 25% reduction in administrative overhead costs.
+Compliance Achievement: 100% compliance with attendance and asset policies.
+
+
+
+
+
+
+END OF BRD

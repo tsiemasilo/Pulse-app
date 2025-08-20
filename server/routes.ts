@@ -2,7 +2,15 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertUserAccessRequestSchema, insertAttendanceRecordSchema, insertAssetSchema, insertAssetAssignmentSchema } from "@shared/schema";
+import { 
+  insertUserAccessRequestSchema, 
+  insertAttendanceRecordSchema, 
+  insertAssetSchema, 
+  insertAssetAssignmentSchema,
+  insertSoftwareLicenseSchema,
+  insertOrganizationalStructureSchema,
+  insertWorkgroupSchema
+} from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -253,6 +261,126 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching asset assignments:", error);
       res.status(500).json({ message: "Failed to fetch asset assignments" });
+    }
+  });
+
+  // Software License routes
+  app.post('/api/software-licenses', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = insertSoftwareLicenseSchema.parse({
+        ...req.body,
+        addedBy: userId,
+      });
+
+      const license = await storage.createSoftwareLicense(validatedData);
+      res.status(201).json(license);
+    } catch (error) {
+      console.error("Error creating software license:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to create software license" });
+    }
+  });
+
+  app.get('/api/software-licenses', isAuthenticated, async (req, res) => {
+    try {
+      const licenses = await storage.getSoftwareLicenses();
+      res.json(licenses);
+    } catch (error) {
+      console.error("Error fetching software licenses:", error);
+      res.status(500).json({ message: "Failed to fetch software licenses" });
+    }
+  });
+
+  app.patch('/api/software-licenses/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const license = await storage.updateSoftwareLicense(id, req.body);
+      res.json(license);
+    } catch (error) {
+      console.error("Error updating software license:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to update software license" });
+    }
+  });
+
+  // Organizational Structure routes
+  app.post('/api/organizational-structure', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validatedData = insertOrganizationalStructureSchema.parse({
+        ...req.body,
+        updatedBy: userId,
+      });
+
+      const structure = await storage.createOrganizationalStructure(validatedData);
+      res.status(201).json(structure);
+    } catch (error) {
+      console.error("Error creating organizational structure:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to create organizational structure" });
+    }
+  });
+
+  app.get('/api/organizational-structure', isAuthenticated, async (req, res) => {
+    try {
+      const structures = await storage.getOrganizationalStructures();
+      res.json(structures);
+    } catch (error) {
+      console.error("Error fetching organizational structures:", error);
+      res.status(500).json({ message: "Failed to fetch organizational structures" });
+    }
+  });
+
+  app.patch('/api/organizational-structure/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const structure = await storage.updateOrganizationalStructure(id, req.body);
+      res.json(structure);
+    } catch (error) {
+      console.error("Error updating organizational structure:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to update organizational structure" });
+    }
+  });
+
+  // Workgroup routes
+  app.post('/api/workgroups', isAuthenticated, async (req: any, res) => {
+    try {
+      const validatedData = insertWorkgroupSchema.parse(req.body);
+      const workgroup = await storage.createWorkgroup(validatedData);
+      res.status(201).json(workgroup);
+    } catch (error) {
+      console.error("Error creating workgroup:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to create workgroup" });
+    }
+  });
+
+  app.get('/api/workgroups', isAuthenticated, async (req, res) => {
+    try {
+      const workgroups = await storage.getWorkgroups();
+      res.json(workgroups);
+    } catch (error) {
+      console.error("Error fetching workgroups:", error);
+      res.status(500).json({ message: "Failed to fetch workgroups" });
+    }
+  });
+
+  app.patch('/api/workgroups/:id', isAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const workgroup = await storage.updateWorkgroup(id, req.body);
+      res.json(workgroup);
+    } catch (error) {
+      console.error("Error updating workgroup:", error);
+      res.status(400).json({ message: error instanceof Error ? error.message : "Failed to update workgroup" });
+    }
+  });
+
+  // Users route
+  app.get('/api/users', isAuthenticated, async (req, res) => {
+    try {
+      const users = await storage.getUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
     }
   });
 

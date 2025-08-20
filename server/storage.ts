@@ -4,6 +4,9 @@ import {
   attendanceRecords,
   assets,
   assetAssignments,
+  softwareLicenses,
+  organizationalStructure,
+  workgroups,
   type User,
   type UpsertUser,
   type UserAccessRequest,
@@ -14,6 +17,12 @@ import {
   type InsertAsset,
   type AssetAssignment,
   type InsertAssetAssignment,
+  type SoftwareLicense,
+  type InsertSoftwareLicense,
+  type OrganizationalStructure,
+  type InsertOrganizationalStructure,
+  type Workgroup,
+  type InsertWorkgroup,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte, count } from "drizzle-orm";
@@ -48,6 +57,26 @@ export interface IStorage {
   // Asset assignment operations
   createAssetAssignment(assignment: InsertAssetAssignment): Promise<AssetAssignment>;
   getAssetAssignments(assetId?: string, userId?: string): Promise<AssetAssignment[]>;
+  
+  // Software License operations
+  createSoftwareLicense(license: InsertSoftwareLicense): Promise<SoftwareLicense>;
+  getSoftwareLicenses(): Promise<SoftwareLicense[]>;
+  getSoftwareLicenseById(id: string): Promise<SoftwareLicense | undefined>;
+  updateSoftwareLicense(id: string, updates: Partial<SoftwareLicense>): Promise<SoftwareLicense>;
+  
+  // Organizational Structure operations
+  createOrganizationalStructure(structure: InsertOrganizationalStructure): Promise<OrganizationalStructure>;
+  getOrganizationalStructures(): Promise<OrganizationalStructure[]>;
+  updateOrganizationalStructure(id: string, updates: Partial<OrganizationalStructure>): Promise<OrganizationalStructure>;
+  
+  // Workgroup operations
+  createWorkgroup(workgroup: InsertWorkgroup): Promise<Workgroup>;
+  getWorkgroups(): Promise<Workgroup[]>;
+  getWorkgroupById(id: string): Promise<Workgroup | undefined>;
+  updateWorkgroup(id: string, updates: Partial<Workgroup>): Promise<Workgroup>;
+  
+  // User management
+  getUsers(): Promise<User[]>;
   
   // Dashboard statistics
   getDashboardStats(): Promise<{
@@ -330,6 +359,105 @@ export class DatabaseStorage implements IStorage {
       pendingRequests: pendingRequestsResult.count,
       assetsCheckedOut: assetsCheckedOutResult.count,
     };
+  }
+
+  // Software License operations
+  async createSoftwareLicense(license: InsertSoftwareLicense): Promise<SoftwareLicense> {
+    const [newLicense] = await db
+      .insert(softwareLicenses)
+      .values(license)
+      .returning();
+    return newLicense;
+  }
+
+  async getSoftwareLicenses(): Promise<SoftwareLicense[]> {
+    return await db
+      .select()
+      .from(softwareLicenses)
+      .orderBy(desc(softwareLicenses.createdAt));
+  }
+
+  async getSoftwareLicenseById(id: string): Promise<SoftwareLicense | undefined> {
+    const [license] = await db
+      .select()
+      .from(softwareLicenses)
+      .where(eq(softwareLicenses.id, id));
+    return license;
+  }
+
+  async updateSoftwareLicense(id: string, updates: Partial<SoftwareLicense>): Promise<SoftwareLicense> {
+    const [license] = await db
+      .update(softwareLicenses)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(softwareLicenses.id, id))
+      .returning();
+    return license;
+  }
+
+  // Organizational Structure operations
+  async createOrganizationalStructure(structure: InsertOrganizationalStructure): Promise<OrganizationalStructure> {
+    const [newStructure] = await db
+      .insert(organizationalStructure)
+      .values(structure)
+      .returning();
+    return newStructure;
+  }
+
+  async getOrganizationalStructures(): Promise<OrganizationalStructure[]> {
+    return await db
+      .select()
+      .from(organizationalStructure)
+      .orderBy(desc(organizationalStructure.createdAt));
+  }
+
+  async updateOrganizationalStructure(id: string, updates: Partial<OrganizationalStructure>): Promise<OrganizationalStructure> {
+    const [structure] = await db
+      .update(organizationalStructure)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(organizationalStructure.id, id))
+      .returning();
+    return structure;
+  }
+
+  // Workgroup operations
+  async createWorkgroup(workgroup: InsertWorkgroup): Promise<Workgroup> {
+    const [newWorkgroup] = await db
+      .insert(workgroups)
+      .values(workgroup)
+      .returning();
+    return newWorkgroup;
+  }
+
+  async getWorkgroups(): Promise<Workgroup[]> {
+    return await db
+      .select()
+      .from(workgroups)
+      .orderBy(desc(workgroups.createdAt));
+  }
+
+  async getWorkgroupById(id: string): Promise<Workgroup | undefined> {
+    const [workgroup] = await db
+      .select()
+      .from(workgroups)
+      .where(eq(workgroups.id, id));
+    return workgroup;
+  }
+
+  async updateWorkgroup(id: string, updates: Partial<Workgroup>): Promise<Workgroup> {
+    const [workgroup] = await db
+      .update(workgroups)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(workgroups.id, id))
+      .returning();
+    return workgroup;
+  }
+
+  // User management
+  async getUsers(): Promise<User[]> {
+    return await db
+      .select()
+      .from(users)
+      .orderBy(desc(users.createdAt));
   }
 }
 

@@ -9,6 +9,8 @@ export default function Sidebar() {
     { path: "/attendance", icon: "fas fa-clock", label: "Attendance Management" },
     { path: "/assets", icon: "fas fa-laptop", label: "Asset Management" },
     { path: "/software-licenses", icon: "fas fa-key", label: "Software Licenses" },
+    { path: "/headcount", icon: "fas fa-users", label: "Head Count Management" },
+    { path: "/workgroups", icon: "fas fa-sitemap", label: "Workgroup Management" },
     { path: "/reports", icon: "fas fa-chart-bar", label: "Reports" },
   ];
 
